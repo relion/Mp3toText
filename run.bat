@@ -1,3 +1,7 @@
 @echo off
 cd /d "%~dp0"
-start "" pythonw app.py
+if "%~1"=="" (
+    start "" pythonw app.py
+) else (
+    start "" pythonw app.py "%~1"
+)

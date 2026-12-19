@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, QUrl, Signal
+from PySide6.QtCore import Qt, QThread, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices, QFont, QGuiApplication
 from PySide6.QtMultimedia import QAudioOutput, QMediaPlayer
 from PySide6.QtWidgets import (
@@ -1499,6 +1499,10 @@ def main():
     app.setFont(QFont("Segoe UI", 10))
     win = MainWindow()
     win.show()
+    for path in sys.argv[1:]:
+        if Path(path).exists():
+            QTimer.singleShot(0, lambda p=path: win.ingest_path(p))
+            break
     sys.exit(app.exec())
 
 
